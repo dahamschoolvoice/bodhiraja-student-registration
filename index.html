@@ -7,171 +7,221 @@
 <title>ශ්‍රී බෝධිරාජ දහම් පාසල - ශිෂ්‍ය ලියාපදිංචිය</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   padding: 20px 12px;
-  background: #f2f6f2;
-  color: #26352b;
+  background: #eef5ed;
+  color: #24352a;
   font-family: Arial, sans-serif;
 }
 
 .container {
   max-width: 650px;
-  margin: auto;
-  background: white;
+  margin: 20px auto;
   padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 3px 15px #00000012;
+  background: white;
+  border: 2px solid #b8cbd8;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
 }
 
 h1 {
+  margin: 0;
+  color: #28633d;
   text-align: center;
-  color: #176b3a;
   font-size: 25px;
-  margin-bottom: 8px;
 }
 
 .subtitle {
+  margin: 10px 0 25px;
   text-align: center;
-  margin-bottom: 25px;
-  color: #666;
+  color: #536b59;
+  font-size: 16px;
 }
 
-h2 {
-  color: #176b3a;
+.section-heading {
+  margin: 25px 0 18px;
+  padding: 11px;
+  color: #28633d;
+  background: #edf6ed;
+  border-radius: 8px;
+  text-align: center;
   font-size: 19px;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 9px;
-  margin-top: 25px;
+}
+
+.field {
+  margin-bottom: 17px;
 }
 
 label {
   display: block;
+  margin-bottom: 7px;
   font-weight: bold;
-  margin: 17px 0 7px;
 }
 
-input, select, textarea {
+input, select {
   width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd5ce;
-  border-radius: 8px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #b8c8bd;
+  border-radius: 7px;
   font-size: 16px;
   background: white;
+  color: #24352a;
 }
 
-textarea {
-  min-height: 85px;
-  resize: vertical;
+input:focus, select:focus {
+  outline: 2px solid #8bbd98;
+  border-color: #438456;
 }
 
 .voice-row {
   display: flex;
   gap: 8px;
-  align-items: stretch;
+  align-items: center;
 }
 
-.voice-row input,
-.voice-row textarea {
+.voice-row input {
   flex: 1;
   min-width: 0;
 }
 
-.voice-btn {
-  background: #e5f3e9;
-  color: #176b3a;
-  border: 1px solid #b9d9c2;
-  border-radius: 8px;
-  padding: 8px 13px;
-  cursor: pointer;
-  font-size: 20px;
-  min-width: 52px;
-}
-
-button {
-  cursor: pointer;
-}
-
-.main-btn {
-  width: 100%;
-  padding: 15px;
-  margin-top: 22px;
-  background: #176b3a;
+.voice-button {
+  flex-shrink: 0;
+  min-height: 42px;
+  padding: 8px 12px;
   color: white;
-  border: none;
-  border-radius: 9px;
+  background: #547f9c;
+  border: 0;
+  border-radius: 7px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.main-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 15px;
+  padding: 12px;
+  color: white;
+  background: #347b49;
+  border: 0;
+  border-radius: 8px;
   font-size: 17px;
   font-weight: bold;
+  cursor: pointer;
 }
 
-.secondary-btn {
-  background: #e5eee7;
-  color: #176b3a;
+.main-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
-.note {
-  background: #fff8e5;
-  padding: 13px;
+.secondary-button {
+  width: 100%;
+  min-height: 45px;
+  margin-top: 12px;
+  padding: 10px;
+  color: #24516c;
+  background: #e5f1f8;
+  border: 1px solid #9bbdd0;
   border-radius: 8px;
-  font-size: 14px;
-  line-height: 1.7;
-  margin-top: 18px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.review-heading {
+  margin: 8px 0 20px;
+  color: #28633d;
+  text-align: center;
+  font-size: 21px;
+}
+
+.review-group {
+  margin-bottom: 18px;
+  padding: 15px;
+  background: #f7faf7;
+  border: 1px solid #d4e2d5;
+  border-radius: 9px;
+}
+
+.review-group h3 {
+  margin: 0 0 12px;
+  color: #28633d;
+  text-align: center;
 }
 
 .review-item {
-  padding: 11px 5px;
-  border-bottom: 1px solid #eee;
-  line-height: 1.7;
+  padding: 9px 0;
+  border-bottom: 1px solid #e1e9e1;
+  overflow-wrap: anywhere;
 }
 
-.review-item strong {
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-label {
   display: block;
-  color: #176b3a;
+  margin-bottom: 4px;
+  color: #647568;
+  font-size: 14px;
 }
 
-#reviewPage, #resultPage {
+.review-value {
+  font-weight: bold;
+}
+
+.message {
   display: none;
-}
-
-#message {
   margin-top: 18px;
-  padding: 15px;
+  padding: 13px;
   border-radius: 8px;
-  line-height: 1.7;
+  text-align: center;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.message.error {
+  display: block;
+  color: #8a2424;
+  background: #fff0f0;
+  border: 1px solid #e5b5b5;
+}
+
+.message.success {
+  display: block;
+  color: #245b35;
+  background: #edf8ef;
+  border: 1px solid #b5d8bc;
+}
+
+.footer {
+  margin-top: 25px;
+  color: #718074;
+  text-align: center;
+  font-size: 13px;
+}
+
+.hidden {
   display: none;
 }
 
-.success {
-  background: #e7f5e9;
-  color: #176b3a;
-}
-
-.error {
-  background: #ffebeb;
-  color: #a32222;
-}
-
-.required {
-  color: #c62828;
-}
-
-.small {
-  font-size: 13px;
-  color: #777;
-  margin-top: 5px;
-}
-
-@media(max-width: 480px) {
+@media (max-width: 480px) {
   .container {
     padding: 18px;
   }
 
   h1 {
     font-size: 21px;
+  }
+
+  .voice-button {
+    padding: 8px;
+    font-size: 12px;
   }
 }
 </style>
@@ -184,159 +234,158 @@ button {
   <h1>ශ්‍රී බෝධිරාජ දහම් පාසල</h1>
   <div class="subtitle">ශිෂ්‍ය ලියාපදිංචි කිරීමේ පද්ධතිය</div>
 
-  <!-- DATA ENTRY PAGE -->
-  <section id="formPage">
+  <div id="formSection">
 
-    <h2>දෙමාපිය තොරතුරු</h2>
+    <h2 class="section-heading">දරුවාගේ තොරතුරු</h2>
 
-    <label>පියාගේ සම්පූර්ණ නම <span class="required">*</span></label>
-    <div class="voice-row">
-      <input id="fatherName" type="text" required>
-      <button class="voice-btn" type="button"
-        onclick="startVoice('fatherName')">🎤</button>
+    <div class="field">
+      <label for="childName">දරුවාගේ සම්පූර්ණ නම *</label>
+      <div class="voice-row">
+        <input id="childName" type="text" autocomplete="name">
+        <button class="voice-button" type="button" onclick="startVoice('childName')">🎤 හඬ</button>
+      </div>
     </div>
 
-    <label>මවගේ සම්පූර්ණ නම <span class="required">*</span></label>
-    <div class="voice-row">
-      <input id="motherName" type="text" required>
-      <button class="voice-btn" type="button"
-        onclick="startVoice('motherName')">🎤</button>
+    <div class="field">
+      <label for="school">දරුවාගේ පාසල *</label>
+      <div class="voice-row">
+        <input id="school" type="text">
+        <button class="voice-button" type="button" onclick="startVoice('school')">🎤 හඬ</button>
+      </div>
     </div>
 
-    <label>ලිපිනය <span class="required">*</span></label>
-    <div class="voice-row">
-      <textarea id="address" required></textarea>
-      <button class="voice-btn" type="button"
-        onclick="startVoice('address')">🎤</button>
+    <div class="field">
+      <label for="grade">දහම් පාසල් ශ්‍රේණිය *</label>
+      <select id="grade">
+        <option value="">ශ්‍රේණිය තෝරන්න</option>
+        <option value="1">1 ශ්‍රේණිය</option>
+        <option value="2">2 ශ්‍රේණිය</option>
+        <option value="3">3 ශ්‍රේණිය</option>
+        <option value="4">4 ශ්‍රේණිය</option>
+        <option value="5">5 ශ්‍රේණිය</option>
+        <option value="6">6 ශ්‍රේණිය</option>
+        <option value="7">7 ශ්‍රේණිය</option>
+        <option value="8">8 ශ්‍රේණිය</option>
+        <option value="9">9 ශ්‍රේණිය</option>
+        <option value="10">10 ශ්‍රේණිය</option>
+        <option value="11">11 ශ්‍රේණිය</option>
+      </select>
     </div>
 
-    <label>WhatsApp දුරකථන අංකය</label>
-    <input id="phone" type="tel"
-      inputmode="numeric" maxlength="10"
-      placeholder="07XXXXXXXX">
-    <div class="small">මෙය අනිවාර්ය නොවේ.</div>
-
-    <h2>දරුවාගේ තොරතුරු</h2>
-
-    <label>දරුවාගේ සම්පූර්ණ නම <span class="required">*</span></label>
-    <div class="voice-row">
-      <input id="childName" type="text" required>
-      <button class="voice-btn" type="button"
-        onclick="startVoice('childName')">🎤</button>
+    <div class="field">
+      <label for="dob">උපන් දිනය * (YYYY/MM/DD)</label>
+      <input
+        id="dob"
+        type="text"
+        inputmode="numeric"
+        placeholder="2015/04/25"
+        maxlength="10"
+        oninput="formatBirthDate(this)"
+      >
     </div>
 
-    <label>දරුවාගේ පාසල <span class="required">*</span></label>
-    <div class="voice-row">
-      <input id="school" type="text" required>
-      <button class="voice-btn" type="button"
-        onclick="startVoice('school')">🎤</button>
+    <h2 class="section-heading">දෙමාපියන්ගේ තොරතුරු</h2>
+
+    <div class="field">
+      <label for="fatherName">පියාගේ සම්පූර්ණ නම *</label>
+      <div class="voice-row">
+        <input id="fatherName" type="text">
+        <button class="voice-button" type="button" onclick="startVoice('fatherName')">🎤 හඬ</button>
+      </div>
     </div>
 
-    <label>දහම් පාසල් ශ්‍රේණිය <span class="required">*</span></label>
-    <select id="grade" required>
-      <option value="">ශ්‍රේණිය තෝරන්න</option>
-      <option value="1">1 ශ්‍රේණිය</option>
-      <option value="2">2 ශ්‍රේණිය</option>
-      <option value="3">3 ශ්‍රේණිය</option>
-      <option value="4">4 ශ්‍රේණිය</option>
-      <option value="5">5 ශ්‍රේණිය</option>
-      <option value="6">6 ශ්‍රේණිය</option>
-      <option value="7">7 ශ්‍රේණිය</option>
-      <option value="8">8 ශ්‍රේණිය</option>
-      <option value="9">9 ශ්‍රේණිය</option>
-      <option value="10">10 ශ්‍රේණිය</option>
-      <option value="11">11 ශ්‍රේණිය</option>
-    </select>
-
-    <label>උපන් දිනය <span class="required">*</span></label>
-    <input id="dob" type="date" required>
-
-    <div class="note">
-      කරුණාකර දරුවාගේ තොරතුරු නිවැරදිව ඇතුළත් කරන්න.
-      ඉදිරියට යාමට පෙර සියලු තොරතුරු නැවත පරීක්ෂා කිරීමට
-      අවස්ථාව ලබා දෙනු ඇත.
+    <div class="field">
+      <label for="motherName">මවගේ සම්පූර්ණ නම *</label>
+      <div class="voice-row">
+        <input id="motherName" type="text">
+        <button class="voice-button" type="button" onclick="startVoice('motherName')">🎤 හඬ</button>
+      </div>
     </div>
 
-    <button class="main-btn" type="button"
-      onclick="showReview()">
+    <div class="field">
+      <label for="address">ලිපිනය *</label>
+      <div class="voice-row">
+        <input id="address" type="text" autocomplete="street-address">
+        <button class="voice-button" type="button" onclick="startVoice('address')">🎤 හඬ</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="phone">WhatsApp දුරකථන අංකය (අත්‍යවශ්‍ය නොවේ)</label>
+      <input
+        id="phone"
+        type="tel"
+        inputmode="numeric"
+        placeholder="071 234 5678"
+        maxlength="12"
+        oninput="formatPhone(this)"
+      >
+    </div>
+
+    <button class="main-button" type="button" onclick="showReview()">
       තොරතුරු පරීක්ෂා කරන්න
     </button>
 
-  </section>
+  </div>
 
 
-  <!-- REVIEW PAGE -->
-  <section id="reviewPage">
+  <div id="reviewSection" class="hidden">
 
-    <h2>ඇතුළත් කළ තොරතුරු පරීක්ෂා කරන්න</h2>
+    <h2 class="review-heading">ඇතුළත් කළ තොරතුරු පරීක්ෂා කරන්න</h2>
 
-    <div id="reviewDetails"></div>
-
-    <div class="note">
-      සියලු තොරතුරු නිවැරදි බව තහවුරු කරගන්න.
+    <div class="review-group">
+      <h3>දරුවාගේ තොරතුරු</h3>
+      <div id="childReview"></div>
     </div>
 
-    <label style="display:flex;gap:10px;align-items:flex-start;">
-      <input id="confirmCheck" type="checkbox"
-        style="width:20px;height:20px;margin:0;">
-      <span>ඇතුළත් කළ තොරතුරු නිවැරදි බව සහතික කරමි.</span>
-    </label>
+    <div class="review-group">
+      <h3>දෙමාපියන්ගේ තොරතුරු</h3>
+      <div id="parentReview"></div>
+    </div>
 
-    <button class="main-btn" id="submitBtn"
-      type="button" onclick="submitRegistration()">
-      ලියාපදිංචි ඉල්ලීම යොමු කරන්න
-    </button>
-
-    <button class="main-btn secondary-btn"
-      type="button" onclick="backToForm()">
+    <button class="secondary-button" type="button" onclick="backToForm()">
       නැවත සංශෝධනය කරන්න
     </button>
 
-  </section>
+    <button id="confirmButton" class="main-button" type="button" onclick="confirmRegistration()">
+      තොරතුරු නිවැරදි බව සහතික කරමි
+    </button>
+
+  </div>
 
 
-  <!-- RESULT PAGE -->
-  <section id="resultPage">
-    <h2>ලියාපදිංචි ඉල්ලීම</h2>
-    <div id="message"></div>
-  </section>
+  <div id="message" class="message"></div>
+
+  <div class="footer">
+    ශ්‍රී බෝධිරාජ දහම් පාසල
+  </div>
 
 </div>
 
 
-<!-- Hidden Apps Script POST form -->
-<iframe name="registrationFrame"
-  id="registrationFrame"
-  style="display:none;"></iframe>
+<!-- දත්ත යැවීම සඳහා සැඟවූ පෝරමය -->
+<iframe name="registrationFrame" id="registrationFrame" class="hidden"></iframe>
 
-<form id="postForm" method="POST"
+<form
+  id="registrationPostForm"
+  method="POST"
   target="registrationFrame"
-  style="display:none;">
-
+  action="https://script.google.com/macros/s/AKfycbyc_VZOCXrCoIstX2i-fCO5JuIUHyXxV1P65OpEMVfOZWmube3A-EBvCMxkUYhAk5_HFQ/exec"
+  class="hidden"
+>
   <input type="hidden" name="payload" id="payload">
-
 </form>
 
 
 <script>
 
-/********************************************************
- * APPS SCRIPT WEB APP URL
- *
- * නව Apps Script deployment එකෙන් පසු
- * මෙහි URL එක ඇතුළත් කරන්න.
- ********************************************************/
-
-const APPS_SCRIPT_URL =
+const SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyc_VZOCXrCoIstX2i-fCO5JuIUHyXxV1P65OpEMVfOZWmube3A-EBvCMxkUYhAk5_HFQ/exec";
 
+let submitting = false;
 
-let currentData = {};
 
-
-/**
- * සිංහල හඬ ආදානය
- */
+/* හඬ මගින් තොරතුරු ඇතුළත් කිරීම */
 function startVoice(fieldId) {
 
   const SpeechRecognition =
@@ -344,255 +393,323 @@ function startVoice(fieldId) {
     window.webkitSpeechRecognition;
 
   if (!SpeechRecognition) {
-    alert("මෙම Browser එකේ හඬ ආදානය සහාය නොදක්වයි. Chrome භාවිත කරන්න.");
+    showMessage("මෙම බ්‍රවුසරයේ හඬ ඇතුළත් කිරීම සහාය නොදක්වයි.", "error");
     return;
   }
 
   const recognition = new SpeechRecognition();
 
   recognition.lang = "si-LK";
-  recognition.continuous = false;
   recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
 
   recognition.onresult = function(event) {
-
-    const spokenText =
-      event.results[0][0].transcript;
-
+    const spokenText = event.results[0][0].transcript;
     const field = document.getElementById(fieldId);
 
-    if (field.value.trim()) {
-      field.value += " " + spokenText;
-    } else {
-      field.value = spokenText;
-    }
+    field.value = field.value
+      ? field.value + " " + spokenText
+      : spokenText;
   };
 
   recognition.onerror = function() {
-    alert("හඬ ලබාගැනීමට නොහැකි විය. නැවත උත්සාහ කරන්න.");
+    showMessage("හඬ ඇතුළත් කිරීමේදී ගැටලුවක් ඇති විය. නැවත උත්සාහ කරන්න.", "error");
   };
 
   recognition.start();
 }
 
 
-/**
- * පෝරමයේ දත්ත ලබාගැනීම
- */
+/* උපන් දිනය YYYY/MM/DD ලෙස සකස් කිරීම */
+function formatBirthDate(input) {
+
+  let digits = input.value.replace(/\D/g, "").slice(0, 8);
+
+  if (digits.length > 6) {
+    input.value =
+      digits.slice(0, 4) + "/" +
+      digits.slice(4, 6) + "/" +
+      digits.slice(6);
+  } else if (digits.length > 4) {
+    input.value =
+      digits.slice(0, 4) + "/" +
+      digits.slice(4);
+  } else {
+    input.value = digits;
+  }
+}
+
+
+/* උපන් දිනය පරීක්ෂා කර YYYY-MM-DD බවට පත් කිරීම */
+function parseBirthDate(value) {
+
+  const match = value.match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
+
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+
+  const date = new Date(year, month - 1, day);
+
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day ||
+    year < 1900 ||
+    date > new Date()
+  ) {
+    return null;
+  }
+
+  return (
+    String(year).padStart(4, "0") + "-" +
+    String(month).padStart(2, "0") + "-" +
+    String(day).padStart(2, "0")
+  );
+}
+
+
+/* WhatsApp අංකය 071 234 5678 ලෙස පෙන්වීම */
+function formatPhone(input) {
+
+  const digits = input.value.replace(/\D/g, "").slice(0, 10);
+
+  if (digits.length > 6) {
+    input.value =
+      digits.slice(0, 3) + " " +
+      digits.slice(3, 6) + " " +
+      digits.slice(6);
+  } else if (digits.length > 3) {
+    input.value =
+      digits.slice(0, 3) + " " +
+      digits.slice(3);
+  } else {
+    input.value = digits;
+  }
+}
+
+
+/* දුරකථන අංකයෙන් හිස්තැන් ඉවත් කිරීම */
+function cleanPhone(value) {
+  return value.replace(/\D/g, "");
+}
+
+
+/* පණිවිඩ පෙන්වීම */
+function showMessage(message, type) {
+
+  const box = document.getElementById("message");
+
+  box.textContent = message;
+  box.className = "message " + type;
+}
+
+
+/* ඇතුළත් කළ තොරතුරු ලබාගැනීම */
 function getFormData() {
 
   return {
-    fatherName: document.getElementById("fatherName").value.trim(),
-    motherName: document.getElementById("motherName").value.trim(),
-    address: document.getElementById("address").value.trim(),
-    phone: document.getElementById("phone").value.trim(),
     childName: document.getElementById("childName").value.trim(),
     school: document.getElementById("school").value.trim(),
     grade: document.getElementById("grade").value,
-    dob: document.getElementById("dob").value
+    dob: document.getElementById("dob").value.trim(),
+    fatherName: document.getElementById("fatherName").value.trim(),
+    motherName: document.getElementById("motherName").value.trim(),
+    address: document.getElementById("address").value.trim(),
+    phone: cleanPhone(document.getElementById("phone").value)
   };
 }
 
 
-/**
- * මූලික තොරතුරු පරීක්ෂාව
- */
+/* තොරතුරු පරීක්ෂා කිරීම */
 function validateForm(data) {
 
-  const required = [
-    data.fatherName,
-    data.motherName,
-    data.address,
+  const requiredFields = [
     data.childName,
     data.school,
     data.grade,
-    data.dob
+    data.dob,
+    data.fatherName,
+    data.motherName,
+    data.address
   ];
 
-  if (required.some(value => !value)) {
-    alert("කරුණාකර අනිවාර්ය තොරතුරු සියල්ල ඇතුළත් කරන්න.");
-    return false;
+  if (requiredFields.some(value => !value)) {
+    return "කරුණාකර අවශ්‍ය තොරතුරු සියල්ල ඇතුළත් කරන්න.";
+  }
+
+  const grade = Number(data.grade);
+
+  if (!Number.isInteger(grade) || grade < 1 || grade > 11) {
+    return "දහම් පාසල් ශ්‍රේණිය 1 සිට 11 දක්වා තෝරන්න.";
+  }
+
+  if (!parseBirthDate(data.dob)) {
+    return "උපන් දිනය YYYY/MM/DD ආකාරයට නිවැරදිව ඇතුළත් කරන්න.";
   }
 
   if (data.phone && !/^0\d{9}$/.test(data.phone)) {
-    alert("WhatsApp අංකය ඉලක්කම් 10කින් ඇතුළත් කරන්න.");
-    return false;
+    return "WhatsApp අංකය ඉලක්කම් 10කින් ඇතුළත් කරන්න.";
   }
 
-  return true;
+  return "";
 }
 
 
-/**
- * Review තිරය පෙන්වීම
- */
+/* සමාලෝචන පිටුවේ තොරතුරු පෙන්වීම */
+function addReviewItem(container, label, value) {
+
+  const item = document.createElement("div");
+  item.className = "review-item";
+
+  const labelElement = document.createElement("span");
+  labelElement.className = "review-label";
+  labelElement.textContent = label;
+
+  const valueElement = document.createElement("span");
+  valueElement.className = "review-value";
+  valueElement.textContent = value || "-";
+
+  item.appendChild(labelElement);
+  item.appendChild(valueElement);
+
+  container.appendChild(item);
+}
+
+
 function showReview() {
 
   const data = getFormData();
 
-  if (!validateForm(data)) return;
+  const error = validateForm(data);
 
-  currentData = data;
+  if (error) {
+    showMessage(error, "error");
+    return;
+  }
 
-  const labels = [
-    ["පියාගේ නම", data.fatherName],
-    ["මවගේ නම", data.motherName],
-    ["ලිපිනය", data.address],
-    ["WhatsApp අංකය", data.phone || "ඇතුළත් කර නැත"],
-    ["දරුවාගේ නම", data.childName],
-    ["පාසල", data.school],
-    ["දහම් පාසල් ශ්‍රේණිය", data.grade + " ශ්‍රේණිය"],
-    ["උපන් දිනය", data.dob]
-  ];
+  const childReview = document.getElementById("childReview");
+  const parentReview = document.getElementById("parentReview");
 
-  const container =
-    document.getElementById("reviewDetails");
+  childReview.replaceChildren();
+  parentReview.replaceChildren();
 
-  container.replaceChildren();
+  addReviewItem(childReview, "දරුවාගේ සම්පූර්ණ නම", data.childName);
+  addReviewItem(childReview, "දරුවාගේ පාසල", data.school);
+  addReviewItem(childReview, "දහම් පාසල් ශ්‍රේණිය", data.grade + " ශ්‍රේණිය");
+  addReviewItem(childReview, "උපන් දිනය", data.dob);
 
-  labels.forEach(item => {
+  addReviewItem(parentReview, "පියාගේ සම්පූර්ණ නම", data.fatherName);
+  addReviewItem(parentReview, "මවගේ සම්පූර්ණ නම", data.motherName);
+  addReviewItem(parentReview, "ලිපිනය", data.address);
+  addReviewItem(
+    parentReview,
+    "WhatsApp දුරකථන අංකය",
+    data.phone ? document.getElementById("phone").value : "ඇතුළත් කර නැත"
+  );
 
-    const div = document.createElement("div");
-    div.className = "review-item";
+  document.getElementById("formSection").classList.add("hidden");
+  document.getElementById("reviewSection").classList.remove("hidden");
 
-    const strong = document.createElement("strong");
-    strong.textContent = item[0];
-
-    const value = document.createElement("div");
-    value.textContent = item[1];
-
-    div.appendChild(strong);
-    div.appendChild(value);
-
-    container.appendChild(div);
-  });
-
-  document.getElementById("confirmCheck").checked = false;
-
-  document.getElementById("formPage").style.display = "none";
-  document.getElementById("reviewPage").style.display = "block";
-
+  document.getElementById("message").className = "message";
   window.scrollTo(0, 0);
 }
 
 
-/**
- * නැවත පෝරමයට යාම
- */
+/* නැවත පෝරමයට යාම */
 function backToForm() {
 
-  document.getElementById("reviewPage").style.display = "none";
-  document.getElementById("formPage").style.display = "block";
+  document.getElementById("reviewSection").classList.add("hidden");
+  document.getElementById("formSection").classList.remove("hidden");
 
+  document.getElementById("message").className = "message";
   window.scrollTo(0, 0);
 }
 
 
-/**
- * ලියාපදිංචි ඉල්ලීම යොමු කිරීම
- */
-function submitRegistration() {
+/* අවසන් තහවුරු කිරීම සහ යැවීම */
+function confirmRegistration() {
 
-  if (!document.getElementById("confirmCheck").checked) {
-    alert("කරුණාකර තොරතුරු නිවැරදි බව තහවුරු කරන්න.");
+  if (submitting) return;
+
+  const data = getFormData();
+
+  const error = validateForm(data);
+
+  if (error) {
+    showMessage(error, "error");
+    backToForm();
     return;
   }
 
-  if (
-    !APPS_SCRIPT_URL.startsWith("https://script.google.com/macros/s/") ||
-    APPS_SCRIPT_URL.includes("PASTE_")
-  ) {
-    alert("පද්ධතියේ සම්බන්ධතා සැකසුම තවම සම්පූර්ණ කර නැත.");
-    return;
-  }
+  const payloadData = {
+    fatherName: data.fatherName,
+    motherName: data.motherName,
+    address: data.address,
+    phone: data.phone,
+    childName: data.childName,
+    school: data.school,
+    grade: Number(data.grade),
+    dob: parseBirthDate(data.dob)
+  };
 
-  const btn = document.getElementById("submitBtn");
+  submitting = true;
 
-  btn.disabled = true;
-  btn.textContent = "යොමු කරමින් පවතී...";
-
-  const form = document.getElementById("postForm");
-
-  form.action = APPS_SCRIPT_URL;
+  const button = document.getElementById("confirmButton");
+  button.disabled = true;
+  button.textContent = "තොරතුරු යොමු කරමින්...";
 
   document.getElementById("payload").value =
-    JSON.stringify(currentData);
+    JSON.stringify(payloadData);
 
-  form.submit();
+  showMessage("ඔබගේ ඉල්ලීම යොමු කරමින් පවතී...", "success");
 
-  window.registrationTimeout = setTimeout(function() {
-
-    btn.disabled = false;
-    btn.textContent = "ලියාපදිංචි ඉල්ලීම යොමු කරන්න";
-
-    showMessage(
-      "ප්‍රතිචාරය ලැබීමට ප්‍රමාදයි. ඉල්ලීම සුරැකී තිබේදැයි තහවුරු නොකර නැවත යොමු නොකරන්න.",
-      false
-    );
-
-  }, 30000);
+  document.getElementById("registrationPostForm").submit();
 }
 
 
-/**
- * Apps Script ප්‍රතිචාරය ලබාගැනීම
- */
+/* Apps Script වෙතින් ලැබෙන පිළිතුර */
 window.addEventListener("message", function(event) {
 
   if (
-    event.source !==
-    document.getElementById("registrationFrame").contentWindow
+    event.origin !== "https://script.google.com" &&
+    !event.origin.endsWith(".googleusercontent.com")
   ) {
     return;
   }
 
   const result = event.data;
 
-  if (!result || typeof result.success !== "boolean") {
+  if (!result || typeof result !== "object" || typeof result.success !== "boolean") {
     return;
   }
 
-  clearTimeout(window.registrationTimeout);
+  submitting = false;
 
-  document.getElementById("submitBtn").disabled = false;
-
-  document.getElementById("submitBtn").textContent =
-    "ලියාපදිංචි ඉල්ලීම යොමු කරන්න";
+  const button = document.getElementById("confirmButton");
+  button.disabled = false;
+  button.textContent = "තොරතුරු නිවැරදි බව සහතික කරමි";
 
   if (result.success) {
 
     showMessage(
-      result.message +
-      (result.requestId ? "\nඉල්ලීම් අංකය: " + result.requestId : ""),
-      true
+      result.message || "ඔබගේ ලියාපදිංචි ඉල්ලීම ලැබුණා.",
+      "success"
     );
+
+    button.disabled = true;
 
   } else {
 
-    showMessage(result.message, false);
-
+    showMessage(
+      result.message || "ඉල්ලීම යොමු කිරීමේදී දෝෂයක් ඇති විය.",
+      "error"
+    );
   }
 
 });
-
-
-/**
- * ප්‍රතිඵලය පෙන්වීම
- */
-function showMessage(message, success) {
-
-  document.getElementById("formPage").style.display = "none";
-  document.getElementById("reviewPage").style.display = "none";
-  document.getElementById("resultPage").style.display = "block";
-
-  const box = document.getElementById("message");
-
-  box.style.display = "block";
-  box.className = success ? "success" : "error";
-  box.textContent = message;
-
-  window.scrollTo(0, 0);
-}
 
 </script>
 
