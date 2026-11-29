@@ -267,20 +267,15 @@ input:focus, select:focus {
 
     <div class="field">
       <label for="grade">දහම් පාසල් ශ්‍රේණිය *</label>
-      <select id="grade">
-        <option value="">ශ්‍රේණිය තෝරන්න</option>
-        <option value="1">1 ශ්‍රේණිය</option>
-        <option value="2">2 ශ්‍රේණිය</option>
-        <option value="3">3 ශ්‍රේණිය</option>
-        <option value="4">4 ශ්‍රේණිය</option>
-        <option value="5">5 ශ්‍රේණිය</option>
-        <option value="6">6 ශ්‍රේණිය</option>
-        <option value="7">7 ශ්‍රේණිය</option>
-        <option value="8">8 ශ්‍රේණිය</option>
-        <option value="9">9 ශ්‍රේණිය</option>
-        <option value="10">10 ශ්‍රේණිය</option>
-        <option value="11">11 ශ්‍රේණිය</option>
-      </select>
+      <input
+        id="grade"
+        type="number"
+        inputmode="numeric"
+        min="1"
+        max="11"
+        step="1"
+        placeholder="ශ්‍රේණිය ඇතුළත් කරන්න"
+      >
     </div>
 
     <div class="field">
@@ -339,7 +334,6 @@ input:focus, select:focus {
 
   </div>
 
-
   <div id="reviewSection" class="hidden">
 
     <h2 class="review-heading">ඇතුළත් කළ තොරතුරු පරීක්ෂා කරන්න</h2>
@@ -364,7 +358,6 @@ input:focus, select:focus {
 
   </div>
 
-
   <div id="message" class="message"></div>
 
   <div class="footer">
@@ -375,13 +368,18 @@ input:focus, select:focus {
 
 
 <!-- දත්ත යැවීම සඳහා සැඟවූ පෝරමය -->
-<iframe name="registrationFrame" id="registrationFrame" class="hidden"></iframe>
+
+<iframe
+  name="registrationFrame"
+  id="registrationFrame"
+  class="hidden"
+></iframe>
 
 <form
   id="registrationPostForm"
   method="POST"
   target="registrationFrame"
-  action="https://script.google.com/macros/s/AKfycbyc_VZOCXrCoIstX2i-fCO5JuIUHyXxV1P65OpEMVfOZWmube3A-EBvCMxkUYhAk5_HFQ/exec"
+  action="https://script.google.com/macros/s/AKfycbxuDQ3xQFvX3YflyoQ6VrTvvrjcpJVW-videRYIFA-2JCEq-ZBn3Bb7rFMpkjuO3BUKGQ/exec"
   class="hidden"
 >
   <input type="hidden" name="payload" id="payload">
@@ -391,12 +389,13 @@ input:focus, select:focus {
 <script>
 
 const SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbyc_VZOCXrCoIstX2i-fCO5JuIUHyXxV1P65OpEMVfOZWmube3A-EBvCMxkUYhAk5_HFQ/exec";
+  "https://script.google.com/macros/s/AKfycbxuDQ3xQFvX3YflyoQ6VrTvvrjcpJVW-videRYIFA-2JCEq-ZBn3Bb7rFMpkjuO3BUKGQ/exec";
 
 let submitting = false;
 
 
 /* හඬ මගින් තොරතුරු ඇතුළත් කිරීම */
+
 function startVoice(fieldId) {
 
   const SpeechRecognition =
@@ -432,6 +431,7 @@ function startVoice(fieldId) {
 
 
 /* උපන් දිනය YYYY/MM/DD ලෙස සකස් කිරීම */
+
 function formatBirthDate(input) {
 
   let digits = input.value.replace(/\D/g, "").slice(0, 8);
@@ -452,6 +452,7 @@ function formatBirthDate(input) {
 
 
 /* උපන් දිනය පරීක්ෂා කර YYYY-MM-DD බවට පත් කිරීම */
+
 function parseBirthDate(value) {
 
   const match = value.match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
@@ -464,12 +465,15 @@ function parseBirthDate(value) {
 
   const date = new Date(year, month - 1, day);
 
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
   if (
     date.getFullYear() !== year ||
     date.getMonth() !== month - 1 ||
     date.getDate() !== day ||
     year < 1900 ||
-    date > new Date()
+    date > today
   ) {
     return null;
   }
@@ -483,6 +487,7 @@ function parseBirthDate(value) {
 
 
 /* WhatsApp අංකය 071 234 5678 ලෙස පෙන්වීම */
+
 function formatPhone(input) {
 
   const digits = input.value.replace(/\D/g, "").slice(0, 10);
@@ -503,12 +508,14 @@ function formatPhone(input) {
 
 
 /* දුරකථන අංකයෙන් හිස්තැන් ඉවත් කිරීම */
+
 function cleanPhone(value) {
   return value.replace(/\D/g, "");
 }
 
 
 /* පණිවිඩ පෙන්වීම */
+
 function showMessage(message, type) {
 
   const box = document.getElementById("message");
@@ -519,12 +526,13 @@ function showMessage(message, type) {
 
 
 /* ඇතුළත් කළ තොරතුරු ලබාගැනීම */
+
 function getFormData() {
 
   return {
     childName: document.getElementById("childName").value.trim(),
     school: document.getElementById("school").value.trim(),
-    grade: document.getElementById("grade").value,
+    grade: document.getElementById("grade").value.trim(),
     dob: document.getElementById("dob").value.trim(),
     fatherName: document.getElementById("fatherName").value.trim(),
     motherName: document.getElementById("motherName").value.trim(),
@@ -535,6 +543,7 @@ function getFormData() {
 
 
 /* තොරතුරු පරීක්ෂා කිරීම */
+
 function validateForm(data) {
 
   const requiredFields = [
@@ -554,7 +563,7 @@ function validateForm(data) {
   const grade = Number(data.grade);
 
   if (!Number.isInteger(grade) || grade < 1 || grade > 11) {
-    return "දහම් පාසල් ශ්‍රේණිය 1 සිට 11 දක්වා තෝරන්න.";
+    return "දහම් පාසල් ශ්‍රේණිය 1 සිට 11 දක්වා ඇතුළත් කරන්න.";
   }
 
   if (!parseBirthDate(data.dob)) {
@@ -570,6 +579,7 @@ function validateForm(data) {
 
 
 /* සමාලෝචන පිටුවේ තොරතුරු පෙන්වීම */
+
 function addReviewItem(container, label, value) {
 
   const item = document.createElement("div");
@@ -630,6 +640,7 @@ function showReview() {
 
 
 /* නැවත පෝරමයට යාම */
+
 function backToForm() {
 
   document.getElementById("reviewSection").classList.add("hidden");
@@ -640,7 +651,25 @@ function backToForm() {
 }
 
 
+/* අනන්‍ය ඉල්ලීම් අංකයක් සෑදීම */
+
+function createRequestId() {
+
+  if (
+    window.crypto &&
+    typeof window.crypto.randomUUID === "function"
+  ) {
+    return "WEB-" + window.crypto.randomUUID();
+  }
+
+  return "WEB-" +
+    Date.now() + "-" +
+    Math.random().toString(36).substring(2, 12).toUpperCase();
+}
+
+
 /* අවසන් තහවුරු කිරීම සහ යැවීම */
+
 function confirmRegistration() {
 
   if (submitting) return;
@@ -656,6 +685,7 @@ function confirmRegistration() {
   }
 
   const payloadData = {
+    requestId: createRequestId(),
     fatherName: data.fatherName,
     motherName: data.motherName,
     address: data.address,
@@ -682,6 +712,7 @@ function confirmRegistration() {
 
 
 /* Apps Script වෙතින් ලැබෙන පිළිතුර */
+
 window.addEventListener("message", function(event) {
 
   if (
@@ -693,13 +724,18 @@ window.addEventListener("message", function(event) {
 
   const result = event.data;
 
-  if (!result || typeof result !== "object" || typeof result.success !== "boolean") {
+  if (
+    !result ||
+    typeof result !== "object" ||
+    typeof result.success !== "boolean"
+  ) {
     return;
   }
 
   submitting = false;
 
   const button = document.getElementById("confirmButton");
+
   button.disabled = false;
   button.textContent = "තොරතුරු නිවැරදි බව සහතික කරමි";
 
@@ -710,6 +746,7 @@ window.addEventListener("message", function(event) {
       "success"
     );
 
+    // සාර්ථක ඉල්ලීම නැවත යැවීම වළක්වයි.
     button.disabled = true;
 
   } else {
