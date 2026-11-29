@@ -155,6 +155,10 @@ input:focus, select:focus {
 }
 
 .review-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
   padding: 9px 0;
   border-bottom: 1px solid #e1e9e1;
   overflow-wrap: anywhere;
@@ -165,14 +169,21 @@ input:focus, select:focus {
 }
 
 .review-label {
-  display: block;
-  margin-bottom: 4px;
-  color: #647568;
+  display: inline;
+  margin: 0;
+  color: #28633d;
   font-size: 14px;
+  font-weight: bold;
+}
+
+.review-label::after {
+  content: ":";
 }
 
 .review-value {
-  font-weight: bold;
+  color: #24352a;
+  font-weight: normal;
+  overflow-wrap: anywhere;
 }
 
 .message {
