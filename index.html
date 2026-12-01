@@ -433,23 +433,26 @@ function startVoice(fieldId) {
 /* උපන් දිනය YYYY/MM/DD ලෙස සකස් කිරීම */
 
 function formatBirthDate(input) {
+  const d = input.value.replace(/\D/g, '').slice(0, 8);
+  const deleting = input.value.length < (input.dataset.previousLength || 0);
 
-  let digits = input.value.replace(/\D/g, "").slice(0, 8);
+  let formatted = d.slice(0, 4);
 
-  if (digits.length >= 6) {
-    input.value =
-      digits.slice(0, 4) + "/" +
-      digits.slice(4, 6) + "/" +
-      digits.slice(6);
-  } else if (digits.length >= 4) {
-    input.value =
-      digits.slice(0, 4) + "/" +
-      digits.slice(4);
-  } else {
-    input.value = digits;
+  if (d.length > 4 || (d.length === 4 && !deleting)) {
+    formatted += '/';
   }
-}
 
+  formatted += d.slice(4, 6);
+
+  if (d.length > 6 || (d.length === 6 && !deleting)) {
+    formatted += '/';
+  }
+
+  formatted += d.slice(6, 8);
+
+  input.value = formatted;
+  input.dataset.previousLength = formatted.length;
+}
 
 /* උපන් දිනය පරීක්ෂා කර YYYY-MM-DD බවට පත් කිරීම */
 
