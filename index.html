@@ -360,6 +360,12 @@ input:focus, select:focus {
 
   <div id="message" class="message"></div>
 
+  <div id="resultSection" class="hidden">
+    <button class="main-button" type="button" onclick="resetRegistration()">
+      තවත් දරුවෙකු ලියාපදිංචි කරන්න
+    </button>
+  </div>
+
   <div class="footer">
     ශ්‍රී බෝධිරාජ දහම් පාසල
   </div>
@@ -392,6 +398,7 @@ const SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbxuDQ3xQFvX3YflyoQ6VrTvvrjcpJVW-videRYIFA-2JCEq-ZBn3Bb7rFMpkjuO3BUKGQ/exec";
 
 let submitting = false;
+let activeRequestId = "";
 
 
 /* හඬ මගින් තොරතුරු ඇතුළත් කිරීම */
@@ -645,6 +652,7 @@ function showReview() {
 /* නැවත පෝරමයට යාම */
 
 function backToForm() {
+  if (submitting) return;
 
   document.getElementById("reviewSection").classList.add("hidden");
   document.getElementById("formSection").classList.remove("hidden");
@@ -699,6 +707,7 @@ function confirmRegistration() {
     dob: parseBirthDate(data.dob)
   };
 
+  activeRequestId = payloadData.requestId;
   submitting = true;
 
   const button = document.getElementById("confirmButton");
@@ -713,6 +722,20 @@ function confirmRegistration() {
   document.getElementById("registrationPostForm").submit();
 }
 
+
+function resetRegistration() {
+  if (submitting) return;
+  ["childName", "school", "grade", "dob", "fatherName", "motherName", "address", "phone"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  delete document.getElementById("dob").dataset.previousLength;
+  document.getElementById("childReview").replaceChildren();
+  document.getElementById("parentReview").replaceChildren();
+  document.getElementById("payload").value = "";
+  document.getElementById("resultSection").classList.add("hidden");
+  document.getElementById("confirmButton").disabled = false;
+  backToForm();
+}
 
 /* Apps Script වෙතින් ලැබෙන පිළිතුර */
 
@@ -730,12 +753,15 @@ window.addEventListener("message", function(event) {
   if (
     !result ||
     typeof result !== "object" ||
-    typeof result.success !== "boolean"
+    typeof result.success !== "boolean" ||
+    !submitting ||
+    result.requestId !== activeRequestId
   ) {
     return;
   }
 
   submitting = false;
+  activeRequestId = "";
 
   const button = document.getElementById("confirmButton");
 
@@ -751,6 +777,10 @@ window.addEventListener("message", function(event) {
 
     // සාර්ථක ඉල්ලීම නැවත යැවීම වළක්වයි.
     button.disabled = true;
+    document.getElementById("reviewSection").classList.add("hidden");
+    document.getElementById("formSection").classList.add("hidden");
+    document.getElementById("resultSection").classList.remove("hidden");
+    window.scrollTo(0, 0);
 
   } else {
 
